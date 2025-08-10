@@ -1,0 +1,49 @@
+{
+  "name": "ginti",
+  "version": "0.1.2",
+  "description": "Ginti – smart number & unit formatter (SI, bytes, currency, percent, durations) with i18n, in plain JS.",
+  "author": "Syed Mushahid Hussain",
+  "license": "MIT",
+ "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "unpkg": "dist/index.global.js",
+  "jsdelivr": "dist/index.global.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.js --format esm,cjs,iife --global-name Ginti --minify --sourcemap",
+    "dev": "tsup src/index.js --watch --format esm,cjs,iife --global-name Ginti",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.2",
+    "vitest": "^2.1.9"
+  },
+  "keywords": [
+    "ginti",
+    "format",
+    "number",
+    "si",
+    "bytes",
+    "currency",
+    "percent",
+    "duration",
+    "intl",
+    "i18n",
+    "formatter"
+  ],
+  "directories": {
+    "test": "tests"
+  }
+}

@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Ginti 0.1.2 – Full Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { --bg:#0b1020; --card:#141b34; --ink:#e8ecff; --muted:#a9b3d6; --accent:#7aa2ff; --line:#253059; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+    header { padding: 28px 20px; border-bottom: 1px solid var(--line); }
+    header h1 { margin: 0 0 8px; font-size: clamp(20px, 3.6vw, 28px); }
+    header p { margin: 0; color: var(--muted); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 22px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border:1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+    .card h2 { margin: 0 0 10px; font-size: 18px; }
+    .row { display: grid; grid-template-columns: 160px 1fr; gap: 10px; align-items: center; margin: 10px 0; }
+    label { color: var(--muted); font-size: 14px; }
+    input, select { width: 100%; padding: 10px 12px; border-radius: 10px; background: #0f1530; color: var(--ink); border:1px solid var(--line); }
+    input[type="number"] { appearance: textfield; }
+    .out { margin-top: 12px; padding: 12px; border-radius: 12px; background: #0e1430; border: 1px dashed var(--line); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
+    .mini { display:flex; gap:8px; flex-wrap: wrap; }
+    .mini > * { flex:1 1 120px; }
+    .pill { display:inline-block; padding:4px 8px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font-size:12px; }
+    footer { color: var(--muted); text-align:center; padding: 30px 0; }
+    a { color: var(--accent); text-decoration: none; }
+    .accent { color: var(--accent); }
+  </style>
+  <!-- Use the global build -->
+  <script src="https://unpkg.com/ginti@0.1.2/dist/index.global.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <h1>Ginti Demo <span class="accent">0.1.2</span></h1>
+    <p>Numbers, currency, percent, SI units, bytes, and durations with locale-aware formatting.</p>
+  </header>
+
+  <main class="wrap">
+    <!-- Global options -->
+    <section class="card">
+      <h2>Global Options</h2>
+      <div class="grid">
+        <div class="row">
+          <label for="locale">Locale</label>
+          <select id="locale">
+            <option value="en">en</option>
+            <option value="en-GB">en-GB</option>
+            <option value="en-IN">en-IN</option>
+            <option value="de" selected>de</option>
+            <option value="fr">fr</option>
+            <option value="ja">ja</option>
+            <option value="ar">ar</option>
+            <option value="hi">hi</option>
+            <option value="zh-CN">zh-CN</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="notation">Notation</label>
+          <select id="notation">
+            <option value="standard" selected>standard</option>
+            <option value="compact">compact</option>
+          </select>
+        </div>
+        <div class="mini">
+          <div>
+            <label for="minFD">minFractionDigits</label>
+            <input id="minFD" type="number" min="0" max="20" value="0" />
+          </div>
+          <div>
+            <label for="maxFD">maxFractionDigits</label>
+            <input id="maxFD" type="number" min="0" max="20" value="2" />
+          </div>
+          <div>
+            <label for="decimals">decimals (fixed)</label>
+            <input id="decimals" type="number" min="0" max="20" placeholder="leave empty" />
+          </div>
+          <div>
+            <label for="signDisplay">signDisplay</label>
+            <select id="signDisplay">
+              <option value="auto" selected>auto</option>
+              <option value="never">never</option>
+              <option value="always">always</option>
+              <option value="exceptZero">exceptZero</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint">These apply to all sections below unless overridden.</p>
+      </div>
+    </section>
+
+    <!-- Number -->
+    <section class="card">
+      <h2>Number</h2>
+      <div class="row">
+        <label for="numInput">Value</label>
+        <input id="numInput" type="text" value="12345.678" />
+      </div>
+      <div class="out" id="numOut"></div>
+      <p class="hint">Uses <code>format(value, { style: "number" })</code>.</p>
+    </section>
+
+    <!-- Currency -->
+    <section class="card">
+      <h2>Currency</h2>
+      <div class="mini">
+        <div>
+          <label for="curVal">Amount</label>
+          <input id="curVal" type="text" value="1234.56" />
+        </div>
+        <div>
+          <label for="currency">Currency</label>
+          <select id="currency">
+            <option>EUR</option><option>USD</option><option>GBP</option>
+            <option>JPY</option><option>INR</option><option>CNY</option>
+          </select>
+        </div>
+      </div>
+      <div class="out" id="curOut"></div>
+      <p class="hint">Uses <code>format(amount, { style: "currency", currency })</code>.</p>
+    </section>
+
+    <!-- Percent -->
+    <section class="card">
+      <h2>Percent</h2>
+      <div class="mini">
+        <div>
+          <label for="pctVal">Proportion (0–1)</label>
+          <input id="pctVal" type="text" value="0.237" />
+        </div>
+      </div>
+      <div class="out" id="pctOut"></div>
+      <p class="hint">Uses <code>format(value, { style: "percent" })</code>.</p>
+    </section>
+
+    <!-- SI Units -->
+    <section class="card">
+      <h2>SI Units</h2>
+      <div class="mini">
+        <div>
+          <label for="siVal">Value</label>
+          <input id="siVal" type="text" value="12300" />
+        </div>
+        <div>
+          <label for="siUnit">Unit</label>
+          <select id="siUnit">
+            <option>W</option><option>m</option><option>g</option><option>L</option><option>Hz</option><option>J</option>
+          </select>
+        </div>
+        <div>
+          <label for="siBase">Base</label>
+          <select id="siBase">
+            <option value="10" selected>10 (k, M, G)</option>
+            <option value="2">2 (Ki, Mi, Gi)</option>
+          </select>
+        </div>
+      </div>
+      <div class="out" id="siOut"></div>
+      <p class="hint">Uses <code>format(value, { style: "si", unit, base })</code>.</p>
+    </section>
+
+    <!-- Bytes -->
+    <section class="card">
+      <h2>Bytes</h2>
+      <div class="mini">
+        <div>
+          <label for="bytesVal">Bytes</label>
+          <input id="bytesVal" type="text" value="1048576" />
+        </div>
+        <div>
+          <label for="bytesBase">Base</label>
+          <select id="bytesBase">
+            <option value="10">10 (KB/MB/GB)</option>
+            <option value="2" selected>2 (KiB/MiB/GiB)</option>
+          </select>
+        </div>
+        <div>
+          <label for="iec">IEC Symbols</label>
+          <select id="iec">
+            <option value="true" selected>true</option>
+            <option value="false">false</option>
+          </select>
+        </div>
+        <div>
+          <label for="bytesDecimals">decimals (override)</label>
+          <input id="bytesDecimals" type="number" min="0" max="20" placeholder="e.g. 0" />
+        </div>
+      </div>
+      <div class="out" id="bytesOut"></div>
+      <p class="hint">Uses <code>format(value, { style:"bytes", base, iec, decimals })</code>.</p>
+    </section>
+
+    <!-- Duration -->
+    <section class="card">
+      <h2>Duration</h2>
+      <div class="mini">
+        <div>
+          <label for="durVal">Milliseconds</label>
+          <input id="durVal" type="text" value="90061" />
+        </div>
+        <div>
+          <label for="maxUnits">maxUnits</label>
+          <input id="maxUnits" type="number" min="1" max="5" value="2" />
+        </div>
+        <div>
+          <label for="smallestUnit">smallestUnit</label>
+          <select id="smallestUnit">
+            <option value="ms" selected>ms</option>
+            <option value="s">s</option>
+          </select>
+        </div>
+      </div>
+      <div class="out" id="durOut"></div>
+      <p class="hint">Uses <code>format(ms, { style:"duration" }, { maxUnits, smallestUnit })</code>.</p>
+    </section>
+
+    <!-- Raw format() playground -->
+    <section class="card">
+      <h2><code>format(value, options)</code> Playground</h2>
+      <div class="row">
+        <label for="fmtVal">value</label>
+        <input id="fmtVal" type="text" value="-15300.42" />
+      </div>
+      <div class="row">
+        <label for="fmtStyle">style</label>
+        <select id="fmtStyle">
+          <option value="number" selected>number</option>
+          <option value="currency">currency</option>
+          <option value="percent">percent</option>
+          <option value="si">si</option>
+          <option value="bytes">bytes</option>
+          <option value="duration">duration</option>
+        </select>
+      </div>
+      <div class="mini">
+        <div><span class="pill">currency</span><input id="fmtCurrency" placeholder="e.g. EUR" /></div>
+        <div><span class="pill">unit (SI)</span><input id="fmtUnit" placeholder="e.g. W" /></div>
+        <div><span class="pill">base (SI/bytes)</span><input id="fmtBase" type="number" placeholder="10 or 2" /></div>
+        <div><span class="pill">iec (bytes)</span><input id="fmtIec" placeholder="true/false" /></div>
+        <div><span class="pill">duration.maxUnits</span><input id="fmtMaxUnits" type="number" placeholder="e.g. 3" /></div>
+        <div><span class="pill">duration.smallestUnit</span><input id="fmtSmallestUnit" placeholder="ms or s" /></div>
+      </div>
+      <div class="out" id="fmtOut"></div>
+    </section>
+
+    <footer>
+      <p>Loaded from <code>dist/index.global.js</code></p>
+    </footer>
+  </main>
+
+  <script>
+    // ---- Shim: robust handle even if the export is nested under .default ----
+    const G = (window.Ginti && (window.Ginti.default || window.Ginti)) || window.Ginti;
+
+    // Helper: parse numeric-ish inputs safely
+    const num = (v) => {
+      if (v === "" || v === null || v === undefined) return NaN;
+      const n = Number(v.toString().replace(/_/g, "").trim());
+      return Number.isFinite(n) ? n : NaN;
+    };
+
+    // Collect global options
+    function baseOpts() {
+      const locale = document.getElementById("locale").value || undefined;
+      const notation = document.getElementById("notation").value || "standard";
+      const signDisplay = document.getElementById("signDisplay").value || "auto";
+      const minFD = document.getElementById("minFD").value;
+      const maxFD = document.getElementById("maxFD").value;
+      const decimals = document.getElementById("decimals").value;
+
+      const opts = { locale, notation, signDisplay };
+      if (decimals !== "") opts.decimals = Number(decimals);
+      if (minFD !== "") opts.minFractionDigits = Number(minFD);
+      if (maxFD !== "") opts.maxFractionDigits = Number(maxFD);
+      return opts;
+    }
+
+    function renderNumber() {
+      const v = num(document.getElementById("numInput").value);
+      document.getElementById("numOut").textContent =
+        isNaN(v) ? "—" : G.format(v, { ...baseOpts(), style: "number" });
+    }
+
+    function renderCurrency() {
+      const v = num(document.getElementById("curVal").value);
+      const currency = document.getElementById("currency").value || "EUR";
+      document.getElementById("curOut").textContent =
+        isNaN(v) ? "—" : G.format(v, { ...baseOpts(), style: "currency", currency });
+    }
+
+    function renderPercent() {
+      const v = num(document.getElementById("pctVal").value);
+      document.getElementById("pctOut").textContent =
+        isNaN(v) ? "—" : G.format(v, { ...baseOpts(), style: "percent" });
+    }
+
+    function renderSI() {
+      const v = num(document.getElementById("siVal").value);
+      const unit = document.getElementById("siUnit").value || "W";
+      const base = Number(document.getElementById("siBase").value || 10);
+      document.getElementById("siOut").textContent =
+        isNaN(v) ? "—" : G.format(v, { ...baseOpts(), style: "si", unit, base });
+    }
+
+    function renderBytes() {
+      const v = num(document.getElementById("bytesVal").value);
+      const base = Number(document.getElementById("bytesBase").value || 2);
+      const iec = document.getElementById("iec").value === "true";
+      const dec = document.getElementById("bytesDecimals").value;
+      const opts = { ...baseOpts(), style:"bytes", base, iec };
+      if (dec !== "") opts.decimals = Number(dec);
+      document.getElementById("bytesOut").textContent =
+        isNaN(v) ? "—" : G.format(v, opts);
+    }
+
+    function renderDuration() {
+      const ms = num(document.getElementById("durVal").value);
+      const maxUnits = Number(document.getElementById("maxUnits").value || 2);
+      const smallestUnit = document.getElementById("smallestUnit").value || "ms";
+      const durOpts = { maxUnits, smallestUnit };
+      document.getElementById("durOut").textContent =
+        isNaN(ms) ? "—" : G.format(ms, { ...baseOpts(), style:"duration" }, durOpts);
+    }
+
+    function renderFormat() {
+      const style = document.getElementById("fmtStyle").value;
+      const v = num(document.getElementById("fmtVal").value);
+      const opts = { ...baseOpts(), style };
+
+      const c = document.getElementById("fmtCurrency").value.trim();
+      if (style === "currency" && c) opts.currency = c;
+
+      const u = document.getElementById("fmtUnit").value.trim();
+      if (style === "si" && u) opts.unit = u;
+
+      const b = document.getElementById("fmtBase").value.trim();
+      if ((style === "si" || style === "bytes") && b) opts.base = Number(b);
+
+      const iec = document.getElementById("fmtIec").value.trim();
+      if (style === "bytes" && (iec === "true" || iec === "false")) {
+        opts.iec = (iec === "true");
+      }
+
+      const dMax = document.getElementById("fmtMaxUnits").value.trim();
+      const dMin = document.getElementById("fmtSmallestUnit").value.trim();
+      const durOpts = {};
+      if (style === "duration") {
+        if (dMax) durOpts.maxUnits = Number(dMax);
+        if (dMin) durOpts.smallestUnit = dMin;
+      }
+
+      try {
+        document.getElementById("fmtOut").textContent = String(G.format(v, opts, durOpts));
+      } catch (e) {
+        document.getElementById("fmtOut").textContent = "Error: " + e.message;
+      }
+    }
+
+    // Wire events
+    const ids = [
+      "locale","notation","minFD","maxFD","decimals","signDisplay",
+      "numInput","curVal","currency","pctVal","siVal","siUnit","siBase",
+      "bytesVal","bytesBase","iec","bytesDecimals","durVal","maxUnits","smallestUnit",
+      "fmtVal","fmtStyle","fmtCurrency","fmtUnit","fmtBase","fmtIec","fmtMaxUnits","fmtSmallestUnit"
+    ];
+    ids.forEach(id => document.getElementById(id).addEventListener("input", () => {
+      renderNumber(); renderCurrency(); renderPercent(); renderSI(); renderBytes(); renderDuration(); renderFormat();
+    }));
+
+    // Initial render
+    renderNumber(); renderCurrency(); renderPercent(); renderSI(); renderBytes(); renderDuration(); renderFormat();
+  </script>
+</body>
+</html>

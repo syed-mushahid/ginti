@@ -1,0 +1,96 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Ginti Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 2rem; line-height: 1.5; }
+    h1 { margin-bottom: 0.25rem; }
+    .card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 1rem; margin: 1rem 0; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+    code, pre { background: #f8fafc; padding: 0.125rem 0.25rem; border-radius: 6px; }
+    .out { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #f1f5f9; padding: 0.75rem; border-radius: 8px; margin-top: 0.5rem; white-space: pre-wrap; }
+    button { padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid #e5e7eb; background: #fff; cursor: pointer; }
+    button:hover { background: #f9fafb; }
+  </style>
+</head>
+<body>
+  <h1>Ginti Demo</h1>
+  <p>Using local <code>dist/index.umd.js</code> (build with <code>npm run build</code> first).</p>
+
+  <div class="card">
+    <h2>Number (compact)</h2>
+    <button id="btn-number">Run</button>
+    <div id="out-number" class="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>Currency</h2>
+    <button id="btn-currency">Run</button>
+    <div id="out-currency" class="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>Percent</h2>
+    <button id="btn-percent">Run</button>
+    <div id="out-percent" class="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>SI Units</h2>
+    <button id="btn-si">Run</button>
+    <div id="out-si" class="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>Bytes (binary)</h2>
+    <button id="btn-bytes">Run</button>
+    <div id="out-bytes" class="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>Duration</h2>
+    <button id="btn-duration">Run</button>
+    <div id="out-duration" class="out"></div>
+  </div>
+
+  <!-- Local UMD build -->
+  <script src="../dist/index.umd.js"></script>
+  <script>
+    const byId = (id) => document.getElementById(id);
+
+    byId('btn-number').onclick = () => {
+      const s = Ginti.format(15300, { notation: "compact" });
+      byId('out-number').textContent = s;
+    };
+
+    byId('btn-currency').onclick = () => {
+      const s = Ginti.currency(1234.56, { currency: "EUR", locale: "de" });
+      byId('out-currency').textContent = s;
+    };
+
+    byId('btn-percent').onclick = () => {
+      const s = Ginti.percent(0.237, { maxFractionDigits: 1 });
+      byId('out-percent').textContent = s;
+    };
+
+    byId('btn-si').onclick = () => {
+      const s1 = Ginti.si(12_300, "W");         // "12.3 kW"
+      const s2 = Ginti.si(0.0012, "m");         // "1.2 mm"
+      byId('out-si').textContent = `${s1}\n${s2}`;
+    };
+
+    byId('btn-bytes').onclick = () => {
+      const s1 = Ginti.bytes(1_048_576, { base: 2 });                 // "1 MiB"
+      const s2 = Ginti.bytes(1536, { base: 2, iec: true, decimals: 0 }); // "2 KiB"
+      byId('out-bytes').textContent = `${s1}\n${s2}`;
+    };
+
+    byId('btn-duration').onclick = () => {
+      const s = Ginti.duration(90_061); // ~1m 30s
+      byId('out-duration').textContent = s;
+    };
+  </script>
+</body>
+</html>
